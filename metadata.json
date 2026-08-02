@@ -1,0 +1,8 @@
+{
+  "name": "Website Resmi SDN SUMBEREJO 04",
+  "description": "Portal Resmi SDN SUMBEREJO 04 dengan navigasi Beranda, Profil, SDM, Akademik, Galeri, Berita, dan Kontak serta fitur PPDB, Kelola Database, dan Asisten Virtual.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

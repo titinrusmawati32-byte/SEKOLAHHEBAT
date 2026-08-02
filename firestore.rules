@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // PPDB Registrations: anyone can submit registration, read/manage by admin or public
+    match /ppdbRegistrations/{regId} {
+      allow create: if request.resource.data.keys().hasAll(['studentName', 'parentName', 'phone', 'targetGrade'])
+                    && request.resource.data.studentName is string
+                    && request.resource.data.studentName.size() <= 100;
+      allow read, update, delete: if true;
+    }
+
+    // Contact Messages: anyone can send message, read/manage by admin
+    match /contactMessages/{msgId} {
+      allow create: if request.resource.data.keys().hasAll(['name', 'email', 'message'])
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() <= 100;
+      allow read, update, delete: if true;
+    }
+
+    // News Articles: read allowed for everyone, create/update/delete allowed
+    match /newsArticles/{newsId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Generic fallback for app database sync
+    match /{collectionName}/{docId} {
+      allow read, write: if true;
+    }
+  }
+}

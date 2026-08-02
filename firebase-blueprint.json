@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "PPDBRegistration": {
+      "title": "PPDB Registration",
+      "description": "Registration form submissions for new students",
+      "type": "object",
+      "properties": {
+        "studentName": { "type": "string", "maxLength": 100 },
+        "parentName": { "type": "string", "maxLength": 100 },
+        "nik": { "type": "string", "maxLength": 20 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 100 },
+        "targetGrade": { "type": "string", "maxLength": 50 },
+        "prevSchool": { "type": "string", "maxLength": 100 },
+        "submittedAt": { "type": "string", "maxLength": 50 },
+        "status": { "type": "string", "enum": ["Diproses", "Diterima", "Berkas Belum Lengkap"] }
+      },
+      "required": ["studentName", "parentName", "phone", "targetGrade"]
+    },
+    "ContactMessage": {
+      "title": "Contact Message",
+      "description": "Messages sent from contact page",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "subject": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "submittedAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["name", "email", "message"]
+    },
+    "NewsItem": {
+      "title": "News Item",
+      "description": "School news and announcements",
+      "type": "object",
+      "properties": {
+        "title": { "type": "object" },
+        "summary": { "type": "object" },
+        "content": { "type": "object" },
+        "date": { "type": "string", "maxLength": 50 },
+        "category": { "type": "string", "maxLength": 50 },
+        "image": { "type": "string", "maxLength": 500 },
+        "author": { "type": "string", "maxLength": 100 },
+        "readTime": { "type": "string", "maxLength": 20 }
+      },
+      "required": ["date", "category"]
+    }
+  },
+  "firestore": {
+    "/ppdbRegistrations/{regId}": {
+      "schema": { "$ref": "#/entities/PPDBRegistration" },
+      "description": "Collection of PPDB student registrations"
+    },
+    "/contactMessages/{msgId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Collection of contact form messages"
+    },
+    "/newsArticles/{newsId}": {
+      "schema": { "$ref": "#/entities/NewsItem" },
+      "description": "Collection of school news articles"
+    }
+  }
+}
